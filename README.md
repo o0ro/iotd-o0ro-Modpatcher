@@ -12,7 +12,7 @@ Turns the o0ro mods in `TheIOfTheDragon.exe` on and off with simple checkboxes.
 - Windows PowerShell (included in Windows).
 
 ## Usage
-1. Copy the `mod-patcher` folder into the game folder.
+1. Extract the release ZIP into the game folder (creates the folder `mod-patcher`).
 2. Start `ModPatcher.bat`, tick the mods you want, apply.
 
 - Checks the original bytes before writing; unknown EXE versions are left untouched.
