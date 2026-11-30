@@ -1,0 +1,36 @@
+{
+  "_info": "Patch definitions per mod. offset = file offset, old/new = original/patched bytes as hex. A mod counts as enabled only if all its patches match new, as disabled only if all match old. Mods must not share bytes.",
+  "exe": "TheIOfTheDragon.exe",
+  "originalSha256": "2dd74109caa483e53e6f94a9e7d892141d32a4bcf98072239f36d01d47e050b5",
+  "mods": [
+    {
+      "id": "grafikmod",
+      "name": "Dragon GFX (graphics mod)",
+      "dll": "dragon_gfx.dll",
+      "info": "Loads dragon_gfx.dll instead of d3d8.dll",
+      "patches": [
+        { "offset": "0x233118", "old": "bc362300", "new": "1c432300", "what": "name RVA of the d3d8 import descriptor" },
+        { "offset": "0x23431C", "old": "000000000000000000000000000000", "new": "647261676f6e5f6766782e646c6c00", "what": "new DLL name \"dragon_gfx.dll\\0\" in free space at end of .rdata" },
+        { "offset": "0x240", "old": "1c930100", "new": "40930100", "what": ".rdata VirtualSize (so the new name gets mapped)" }
+      ]
+    },
+    {
+      "id": "trainer",
+      "name": "Roar Trainer",
+      "dll": "roar.dll",
+      "info": "Loads roar.dll instead of DSOUND.dll",
+      "patches": [
+        { "offset": "0x2336C6", "old": "44534f554e442e646c6c00", "new": "726f61722e646c6c000000", "what": "import name \"DSOUND.dll\" -> \"roar.dll\" (in place)" }
+      ]
+    },
+    {
+      "id": "laa",
+      "name": "Large Address Aware (4 GB RAM)",
+      "dll": "TheIOfTheDragon.exe",
+      "info": "PE flag 0x20: game may use up to 4 GB instead of 2 GB of memory (for HD textures)",
+      "patches": [
+        { "offset": "0x12E", "old": "0f01", "new": "2f01", "what": "PE Characteristics + IMAGE_FILE_LARGE_ADDRESS_AWARE" }
+      ]
+    }
+  ]
+}
