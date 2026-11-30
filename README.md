@@ -2,10 +2,20 @@
 
 Turns the o0ro mods in `TheIOfTheDragon.exe` on and off with simple checkboxes.
 
+![Mod Patcher window](screenshots/modpatcher-menu.png)
+
 ## Mods
 - **Dragon GFX** (graphics mod): loads `dragon_gfx.dll` instead of `d3d8.dll`
 - **ROAR Trainer**: loads `roar.dll` instead of `DSOUND.dll`
 - **Large Address Aware**: lets the game use up to 4 GB of RAM
+
+The replaced DLLs are still used: each mod DLL works as a proxy and loads the original DLL itself.
+
+```
+Original:  TheIOfTheDragon.exe -> d3d8.dll + DSOUND.dll
+Modded:    TheIOfTheDragon.exe -> dragon_gfx.dll -> d3d8.dll
+                               -> roar.dll       -> dsound.dll
+```
 
 ## Requirements
 - **The I of the Dragon – English Steam version.** Other EXE versions are detected and left untouched.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4 – 2026-11-30
+- Version number shown in the window title, in `-Status` output and in the log.
+
+## 1.3 – 2026-11-30
+- Fixed: the GUI crashed right after start (window flashed and closed).
+- Double-click `ModPatcher.bat` (or "Run with PowerShell") now restarts itself as administrator (UAC prompt).
+- Startup errors are shown in a message box instead of closing silently.
+- If `TheIOfTheDragon.exe` is not next to the `mod-patcher` folder, a file dialog asks for it; the path is remembered in `modpatcher.cfg`. New button "Select EXE...".
+- Tooltips with the description of each mod.
+- Window title shows " (Admin)" when running elevated.
+
 ## 1.2 – 2026-11-30
 - User interface, messages and command line output in English; mod states are now shown as `on` / `off` / `unknown`.
 - `-Set` accepts `on`/`off` (German `an`/`aus` still work).

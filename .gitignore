@@ -38,3 +38,6 @@ desktop.ini
 claude/
 .claude/
 CLAUDE.md
+
+# Mod patcher: remembered EXE path
+modpatcher.cfg
