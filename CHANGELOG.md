@@ -3,7 +3,9 @@
 ## 1.5 – 2026-12-01
 - New entry EmberSight (shared overlay for the menus and panels of all mods): renames the EXE import `DINPUT8.dll` to `embersight` (in place, 0x23354A).
 - `embersight.dll` ships with the mod patcher and is copied into the game folder when EmberSight is enabled (missing or older there).
-- Enabling Dragon GFX, ROAR Trainer or NetWing also enables EmberSight (mods.json `uses`); in `-Set` only if EmberSight is not given explicitly.
+- New entry **ScaleUp** (quality of life mod, `scaleup.dll`): renames the EXE import `OLEAUT32.dll` to `scaleup.dll` (in place, 0x233F92). Runs together with the ROAR Trainer v0.79 or newer.
+- New entry **NetWing** (co-op multiplayer mod, `netwing.dll`): renames the EXE import `MSVFW32.dll` to `netwing.dll` (in place, 0x23378C).
+- Enabling Dragon GFX, ROAR Trainer, ScaleUp or NetWing also enables EmberSight (mods.json `uses`); in `-Set` only if EmberSight is not given explicitly.
 
 ## 1.4 – 2026-11-30
 - Version number shown in the window title, in `-Status` output and in the log.

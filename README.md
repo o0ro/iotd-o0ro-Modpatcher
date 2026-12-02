@@ -1,6 +1,6 @@
 # o0ro Modpatcher – The I of the Dragon
 
-Turns the o0ro mods in `TheIOfTheDragon.exe` on and off with simple checkboxes. Also ships **EmberSight**, the shared overlay that draws the menus of all mods.
+Turns the o0ro mods in `TheIOfTheDragon.exe` on and off with simple checkboxes: **Dragon GFX**, **ROAR Trainer**, **ScaleUp**, **NetWing** and **Large Address Aware**. Also ships **EmberSight**, the shared overlay that draws the menus of all mods.
 
 ![Mod Patcher window](screenshots/modpatcher-menu.png)
 
