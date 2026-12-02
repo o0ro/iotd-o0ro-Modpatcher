@@ -4,6 +4,8 @@
 #       Restarts itself as administrator (UAC prompt) so the game EXE can be written.
 # CLI:  powershell -File ModPatcher.ps1 [-Exe <path>] [-Status] [-Set "grafikmod=on,trainer=off"] [-NoBackup]
 #       -Set accepts on/an/1/yes/ja for enabled, anything else for disabled.
+#       Enabling a mod also enables the mods in its "uses" list (e.g. EmberSight) unless they are given in -Set.
+#       DLLs marked "shipped" (embersight.dll) are copied from this folder into the game folder when enabled.
 param(
     [string]$Exe,
     [string]$Set,
@@ -12,7 +14,7 @@ param(
     [switch]$NoElevate   # GUI: do not ask for administrator rights
 )
 $ErrorActionPreference = 'Stop'
-$Version = '1.4'   # keep in sync with CHANGELOG.md
+$Version = '1.5'   # keep in sync with CHANGELOG.md
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Gui = -not ($Status -or $Set)
 
@@ -91,6 +93,26 @@ function Read-Exe {
     return ,[IO.File]::ReadAllBytes($Exe)
 }
 
+# v1.5: enable the mods listed in "uses" of every enabled mod (only if not decided explicitly)
+function Expand-Uses([hashtable]$want) {
+    foreach ($mod in $Cfg.mods) {
+        if (-not $want[$mod.id] -or -not $mod.uses) { continue }
+        foreach ($u in $mod.uses) { if (-not $want.ContainsKey($u)) { $want[$u] = $true } }
+    }
+}
+
+# v1.5: copy a DLL that ships with the mod patcher into the game folder (missing or older there).
+# Returns a message or ''.
+function Install-Shipped($mod) {
+    if (-not $mod.shipped) { return '' }
+    $src = Join-Path $Here $mod.dll; $dst = Join-Path $ExeDir $mod.dll
+    if (-not (Test-Path -LiteralPath $src)) { return '' }
+    if ((Test-Path -LiteralPath $dst) -and (Get-Item -LiteralPath $dst).LastWriteTimeUtc -ge (Get-Item -LiteralPath $src).LastWriteTimeUtc) { return '' }
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    Write-Log "v$Version  copied $($mod.dll) into the game folder"
+    return "$($mod.dll) copied into the game folder"
+}
+
 # $want: hashtable mod id -> $true (enable) / $false (disable). Returns a status message.
 # Refuses to write while the game is running or if a mod has unexpected bytes; backs up the EXE first.
 function Apply-Mods([hashtable]$want) {
@@ -152,6 +174,8 @@ if ($Status -or $Set) {
                 if (-not ($Cfg.mods | Where-Object id -eq $k)) { throw "Unknown mod: $k" }
                 $want[$k] = @('on', 'an', '1', 'yes', 'ja', 'true') -contains $v.ToLower()
             }
+            Expand-Uses $want
+            foreach ($mod in $Cfg.mods) { if ($want[$mod.id]) { $m = Install-Shipped $mod; if ($m) { Write-Output $m } } }
             Write-Output (Apply-Mods $want)
         }
         Write-Output (Get-StatusText)
@@ -196,6 +220,10 @@ foreach ($mod in $Cfg.mods) {
     $lb.Location = New-Object Drawing.Point(300, ($y + 4)); $lb.Size = New-Object Drawing.Size(290, 24)
     $form.Controls.AddRange(@($cb, $lb))
     $checks[$mod.id] = $cb; $labels[$mod.id] = $lb
+    if ($mod.uses) {   # v1.5: checking this mod also checks the mods it uses (EmberSight)
+        $cb.Tag = $mod.uses
+        $cb.Add_CheckedChanged({ param($s, $e) if ($s.Checked) { foreach ($u in $s.Tag) { if ($checks[$u] -and $checks[$u].Enabled) { $checks[$u].Checked = $true } } } })
+    }
     $y += $rowH
 }
 $info = New-Object Windows.Forms.TextBox
@@ -239,10 +267,11 @@ function Refresh-Ui {
 
 $btnBrowse.Add_Click({ if (Select-Exe) { Refresh-Ui } })
 $btnApply.Add_Click({
-    $want = @{}
+    $want = @{}; $copied = @()
     foreach ($mod in $Cfg.mods) {
         $cb = $checks[$mod.id]
         if (-not $cb.Enabled) { continue }
+        if ($cb.Checked) { try { $m = Install-Shipped $mod; if ($m) { $copied += $m } } catch { [Windows.Forms.MessageBox]::Show("$($mod.dll) could not be copied: $($_.Exception.Message)", 'Mod Patcher', 'OK', 'Warning') | Out-Null } }
         if ($cb.Checked -and -not (Test-Path (Join-Path $ExeDir $mod.dll))) {
             [Windows.Forms.MessageBox]::Show("$($mod.dll) is missing in the game folder - $($mod.name) will not be enabled.", 'Mod Patcher', 'OK', 'Warning') | Out-Null
             continue
@@ -252,7 +281,7 @@ $btnApply.Add_Click({
     try {
         $msg = Apply-Mods $want
         Refresh-Ui
-        $info.Text = $msg + "`r`n" + $info.Text.Split("`n")[0]
+        $info.Text = (($copied + @($msg)) -join "`r`n") + "`r`n" + $info.Text.Split("`n")[0]
     } catch {
         $m = $_.Exception.Message
         if ($_.Exception -is [UnauthorizedAccessException] -or $m -match 'denied') { $m += "`r`n`r`nStart the mod patcher as administrator." }
@@ -269,4 +298,4 @@ Refresh-Ui
 } catch {
     Show-Fatal ("The mod patcher could not start:`r`n`r`n" + $_.Exception.Message + "`r`n(line " + $_.InvocationInfo.ScriptLineNumber + ')')
     exit 1
-}
+}

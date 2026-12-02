@@ -1,13 +1,24 @@
 {
-  "_info": "Patch definitions per mod. offset = file offset, old/new = original/patched bytes as hex. A mod counts as enabled only if all its patches match new, as disabled only if all match old. Mods must not share bytes.",
+  "_info": "Patch definitions per mod. offset = file offset, old/new = original/patched bytes as hex. A mod counts as enabled only if all its patches match new, as disabled only if all match old. Mods must not share bytes. uses = mods that are enabled together with this one; shipped = the DLL comes with the mod patcher and is copied into the game folder.",
   "exe": "TheIOfTheDragon.exe",
   "originalSha256": "2dd74109caa483e53e6f94a9e7d892141d32a4bcf98072239f36d01d47e050b5",
   "mods": [
     {
+      "id": "embersight",
+      "name": "EmberSight (shared overlay)",
+      "dll": "embersight.dll",
+      "shipped": true,
+      "info": "Loads embersight.dll instead of DINPUT8.dll: menus and panels of all mods (forwards DirectInput to dinput8.dll)",
+      "patches": [
+        { "offset": "0x23354A", "old": "44494e505554382e646c6c00", "new": "656d62657273696768740000", "what": "import name \"DINPUT8.dll\" -> \"embersight\" (in place, the loader adds .dll)" }
+      ]
+    },
+    {
       "id": "grafikmod",
       "name": "Dragon GFX (graphics mod)",
       "dll": "dragon_gfx.dll",
-      "info": "Loads dragon_gfx.dll instead of d3d8.dll",
+      "info": "Loads dragon_gfx.dll instead of d3d8.dll (menu needs EmberSight)",
+      "uses": [ "embersight" ],
       "patches": [
         { "offset": "0x233118", "old": "bc362300", "new": "1c432300", "what": "name RVA of the d3d8 import descriptor" },
         { "offset": "0x23431C", "old": "000000000000000000000000000000", "new": "647261676f6e5f6766782e646c6c00", "what": "new DLL name \"dragon_gfx.dll\\0\" in free space at end of .rdata" },
@@ -18,7 +29,8 @@
       "id": "trainer",
       "name": "Roar Trainer",
       "dll": "roar.dll",
-      "info": "Loads roar.dll instead of DSOUND.dll",
+      "info": "Loads roar.dll instead of DSOUND.dll (menu needs EmberSight)",
+      "uses": [ "embersight" ],
       "patches": [
         { "offset": "0x2336C6", "old": "44534f554e442e646c6c00", "new": "726f61722e646c6c000000", "what": "import name \"DSOUND.dll\" -> \"roar.dll\" (in place)" }
       ]
@@ -30,6 +42,26 @@
       "info": "PE flag 0x20: game may use up to 4 GB instead of 2 GB of memory (for HD textures)",
       "patches": [
         { "offset": "0x12E", "old": "0f01", "new": "2f01", "what": "PE Characteristics + IMAGE_FILE_LARGE_ADDRESS_AWARE" }
+      ]
+    },
+    {
+      "id": "netwing",
+      "name": "NetWing (Multiplayer)",
+      "dll": "netwing.dll",
+      "info": "Loads netwing.dll instead of MSVFW32.dll (co-op via the game's DirectPlay layer; panel needs EmberSight)",
+      "uses": [ "embersight" ],
+      "patches": [
+        { "offset": "0x23378C", "old": "4d5356465733322e646c6c00", "new": "6e657477696e672e646c6c00", "what": "\"MSVFW32.dll\" -> \"netwing.dll\"" }
+      ]
+    },
+    {
+      "id": "scaleup",
+      "name": "ScaleUp (quality of life)",
+      "dll": "scaleup.dll",
+      "info": "Loads scaleup.dll instead of OLEAUT32.dll (forwards SysFreeString to oleaut32.dll); runs together with the Roar Trainer (quality of life only, trainer from v0.79 has the cheats); menu needs EmberSight",
+      "uses": [ "embersight" ],
+      "patches": [
+        { "offset": "0x233F92", "old": "4f4c4541555433322e646c6c00", "new": "7363616c6575702e646c6c0000", "what": "import name \"OLEAUT32.dll\" -> \"scaleup.dll\" (in place)" }
       ]
     }
   ]

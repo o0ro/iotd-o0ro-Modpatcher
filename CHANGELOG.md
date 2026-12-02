@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5 – 2026-12-01
+- New entry EmberSight (shared overlay for the menus and panels of all mods): renames the EXE import `DINPUT8.dll` to `embersight` (in place, 0x23354A).
+- `embersight.dll` ships with the mod patcher and is copied into the game folder when EmberSight is enabled (missing or older there).
+- Enabling Dragon GFX, ROAR Trainer or NetWing also enables EmberSight (mods.json `uses`); in `-Set` only if EmberSight is not given explicitly.
+
 ## 1.4 – 2026-11-30
 - Version number shown in the window title, in `-Status` output and in the log.
 
