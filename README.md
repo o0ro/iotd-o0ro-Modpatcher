@@ -27,6 +27,7 @@ Turns the o0ro mods in `TheIOfTheDragon.exe` on and off with simple checkboxes: 
 | **ScaleUp** (quality of life) | `scaleup.dll` | `OLEAUT32.dll` | [iotd-o0ro-ScaleUp](https://github.com/o0ro/iotd-o0ro-ScaleUp) |
 | **NetWing** (co-op multiplayer) | `netwing.dll` | `MSVFW32.dll` | [iotd-o0ro-NetWing](https://github.com/o0ro/iotd-o0ro-NetWing) |
 | **Large Address Aware** | – | – | lets the game use up to 4 GB of RAM |
+| **Engine Fixes** | – | – | fixes in the EXE itself (since 1.6): no hitches when textures/meshes are created, shorter frames while shadows are recalculated, no crash when saving or taking a screenshot with driver-forced antialiasing. Source: [`mod-patcher/src/enginefix.s`](mod-patcher/src/enginefix.s) |
 
 - Enabling Dragon GFX, ROAR Trainer, ScaleUp or NetWing also enables EmberSight (their menus need it).
 - The mod DLLs (except EmberSight) come from their own releases: extract them into the game folder first.

@@ -45,6 +45,25 @@
       ]
     },
     {
+      "id": "enginefix",
+      "name": "Engine Fixes (hitches, save crash)",
+      "dll": "TheIOfTheDragon.exe",
+      "info": "No DLL needed. Removes hitches when textures are created (D3DX reloaded system DLLs), shorter frames while shadows are recalculated (16 ms instead of 30 ms), no crash when saving with antialiasing forced by the driver",
+      "patches": [
+        { "offset": "0x21A340", "old": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "new": "68002096003eff1548b1610085c07505e9b2c4fbff894704e94fc4fbff68a02096003eff1548b1610085c07505e937c5fbff894508e9f2c4fbff513e8b0d70af6500e849dce4ff3ed80504a461003ed90500a46100dbf1dac13edd1dd0926200ddd8595589e583e4f8e9383cf5ff85c078118b5424108b44240c85d27405e994b7e9ff3e8b0d70af6500c681451101000080b92401000000741fc6812401000000c6812501000001578db928010000b90040000031c0f3ab5fe970b7e9ff66906f12833c6f12833b", "what": "patch code in unused space at the end of .text (source: src/enginefix.s)" },
+        { "offset": "0x1D67AA", "old": "745b", "new": "746f", "what": "D3DX user32: jump to the patch code instead of LoadLibraryA" },
+        { "offset": "0x1D681B", "old": "908d742600", "new": "e9203b0400", "what": "D3DX user32: jump in function padding" },
+        { "offset": "0x1D682E", "old": "740e", "new": "eb07", "what": "D3DX user32: skip FreeLibrary" },
+        { "offset": "0x1D6856", "old": "8d76008dbc", "new": "e9023b0400", "what": "D3DX advapi32: jump in function padding" },
+        { "offset": "0x1D686A", "old": "743d", "new": "74ea", "what": "D3DX advapi32: jump to the patch code instead of LoadLibraryA" },
+        { "offset": "0x1D68CE", "old": "740e", "new": "eb07", "what": "D3DX advapi32: skip FreeLibrary" },
+        { "offset": "0x16DFE0", "old": "558bec83e4f8", "new": "e995c30a0090", "what": "shadow recalculation: set the time budget at function start" },
+        { "offset": "0xB5B4F", "old": "8b5424108b44240c", "new": "e95a481600909090", "what": "save thumbnail/screenshot: check the result of LockRect" },
+        { "offset": "0x218", "old": "3a932100", "new": "00a02100", "what": ".text VirtualSize (covers the patch code)" },
+        { "offset": "0x25C", "old": "40000040", "new": "400000c0", "what": ".rdata writable (the shadow budget at 0x6292D0 is set every frame)" }
+      ]
+    },
+    {
       "id": "netwing",
       "name": "NetWing (Multiplayer)",
       "dll": "netwing.dll",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6 – 2026-12-25
+- New patch entry **Engine Fixes** (`enginefix`): fixes in the EXE itself, no DLL needed. Works alone or together with all other mods.
+  - Hitches (up to several seconds) when textures/meshes are created: the built-in D3DX library reloaded `user32` and `advapi32` from disk for every object; the already loaded DLLs are used now.
+  - While shadows are recalculated (time of day, terrain spells) every frame was filled up to 30 ms; now up to 16 ms, with at least 4 ms of work per frame so slow scenes still make progress.
+  - Crash at 0x469B23 when saving or taking a screenshot with antialiasing forced by the graphics driver: the save gets a black thumbnail instead.
+  - With Dragon GFX the first two points are already handled by that mod (its own settings stay in charge).
+- Source of the patch code: `src/enginefix.s`, `src/enginefix_build.sh`.
+
 ## 1.5 – 2026-12-01
 - New entry EmberSight (shared overlay for the menus and panels of all mods): renames the EXE import `DINPUT8.dll` to `embersight` (in place, 0x23354A).
 - `embersight.dll` ships with the mod patcher and is copied into the game folder when EmberSight is enabled (missing or older there).

@@ -14,7 +14,7 @@ param(
     [switch]$NoElevate   # GUI: do not ask for administrator rights
 )
 $ErrorActionPreference = 'Stop'
-$Version = '1.5'   # keep in sync with CHANGELOG.md
+$Version = '1.6'   # keep in sync with CHANGELOG.md
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Gui = -not ($Status -or $Set)
 
